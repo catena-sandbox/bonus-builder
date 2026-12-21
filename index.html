@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bonus Builder · Casino bonus wagering &amp; value calculator</title>
+  <meta name="description" content="Build a casino welcome offer and see the real wagering requirement and expected value. Free, open source, runs in your browser.">
+  <style>
+    :root {
+      --bg: #f6f7f9; --card: #fff; --ink: #1b1f24; --muted: #5d6673; --line: #e2e5ea;
+      --accent: #1f6feb; --good: #1a7f37; --fair: #9a6700; --poor: #cf222e;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0d1117; --card: #161b22; --ink: #e6edf3; --muted: #8d96a0; --line: #30363d;
+              --accent: #4493f8; --good: #3fb950; --fair: #d29922; --poor: #f85149; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1 { margin: 0 0 4px; font-size: 1.75rem; }
+    .lede { margin: 0 0 24px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .card h2 { margin: 0 0 12px; font-size: 1rem; }
+    fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+    legend { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: .875rem; margin-bottom: 10px; }
+    input, select { width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; color: var(--ink);
+                    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+    input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .headline { font-weight: 600; padding: 12px 14px; border-radius: 8px; background: var(--bg); margin-bottom: 16px; }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
+    dt { color: var(--muted); }
+    dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+    .ev { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0 4px;
+          padding-top: 16px; border-top: 1px solid var(--line); }
+    .ev strong { font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+             text-transform: capitalize; color: #fff; }
+    .excellent, .good { background: var(--good); } .fair { background: var(--fair); }
+    .poor { background: var(--poor); } .none { background: var(--muted); }
+    .note { font-size: .8rem; color: var(--muted); margin: 12px 0 0; }
+    .error { color: var(--poor); }
+    footer { margin-top: 32px; font-size: .85rem; color: var(--muted); text-align: center; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Bonus Builder</h1>
+  <p class="lede">Build a casino welcome offer and see what it is really worth once wagering requirements are applied.</p>
+
+  <div class="grid">
+    <form class="card" id="offer" autocomplete="off">
+      <h2>The offer</h2>
+      <fieldset>
+        <legend>Deposit match</legend>
+        <div class="row">
+          <label>Your deposit <input name="deposit" type="number" min="0" step="1" value="100"></label>
+          <label>Currency
+            <select name="currency"><option>$</option><option>€</option><option>£</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Match % <input name="matchPercent" type="number" min="0" max="1000" step="5" value="100"></label>
+          <label>Max bonus (0 = no cap) <input name="maxBonus" type="number" min="0" step="10" value="200"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Wagering</legend>
+        <div class="row">
+          <label>Requirement (x) <input name="wageringMultiplier" type="number" min="0" max="200" step="1" value="35"></label>
+          <label>Applies to
+            <select name="wageringBase">
+              <option value="bonus">Bonus only</option>
+              <option value="deposit+bonus">Deposit + bonus</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Game contribution % <input name="gameContribution" type="number" min="1" max="100" step="5" value="100"></label>
+          <label>Game RTP % <input name="rtp" type="number" min="50" max="100" step="0.1" value="96"></label>
+        </div>
+        <label>Max cashout (0 = none) <input name="maxCashout" type="number" min="0" step="10" value="0"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Free spins</legend>
+        <div class="row">
+          <label>Spins <input name="freeSpins" type="number" min="0" step="10" value="50"></label>
+          <label>Value per spin <input name="spinValue" type="number" min="0" step="0.05" value="0.10"></label>
+        </div>
+        <label>Wagering on winnings (x) <input name="freeSpinsWagering" type="number" min="0" max="200" step="1" value="35"></label>
+      </fieldset>
+    </form>
+
+    <section class="card" aria-live="polite">
+      <h2>What it is worth</h2>
+      <div class="headline" id="headline"></div>
+      <dl id="stats"></dl>
+      <div class="ev">
+        <span>Expected value <span class="badge" id="rating"></span></span>
+        <strong id="ev"></strong>
+      </div>
+      <p class="note">Expected value = bonus received minus the house edge you pay while clearing the wagering.
+        It ignores variance, so you can still win or lose much more than this. Use it to compare offers.</p>
+      <p class="note error" id="error" hidden></p>
+    </section>
+  </div>
+
+  <footer>
+    Open source on <a href="https://github.com/stefgrec/bonus-builder">GitHub</a>.
+    Want offers that are already checked? Compare current casino bonuses at <a href="https://www.bonus.com/">Bonus.com</a>.<br>
+    18+ only. Gambling can be addictive; please play responsibly.
+  </footer>
+</main>
+
+<script type="module">
+  import { calculateBonus, describeOffer } from './src/bonus.js';
+
+  const form = document.getElementById('offer');
+  const $ = (id) => document.getElementById(id);
+
+  function render() {
+    const data = Object.fromEntries(new FormData(form));
+    const currency = data.currency;
+    delete data.currency;
+    const fmt = (n) => (n < 0 ? '−' : '') + currency + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    try {
+      const r = calculateBonus(data);
+      $('error').hidden = true;
+      $('headline').textContent = describeOffer(data, currency);
+      const rows = [
+        ['Bonus cash', fmt(r.bonusAmount) + (r.bonusCapped ? ' (capped)' : '')],
+        ['Starting balance', fmt(r.startingBalance)],
+        ['Wagering requirement', fmt(r.wageringRequirement)],
+        ['Real turnover needed', fmt(r.totalTurnover)],
+        ['Free spins face value', fmt(r.freeSpinsValue)],
+        ['Expected cost of wagering', fmt(r.expectedLoss)],
+        ['Headline value kept', Math.round(Math.max(0, r.valueRatio) * 100) + '%'],
+      ];
+      $('stats').replaceChildren(...rows.flatMap(([k, v]) => {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        return [dt, dd];
+      }));
+      $('ev').textContent = fmt(r.expectedValue);
+      $('ev').style.color = r.expectedValue >= 0 ? 'var(--good)' : 'var(--poor)';
+      $('rating').textContent = r.rating;
+      $('rating').className = 'badge ' + r.rating;
+    } catch (err) {
+      $('error').textContent = err.message;
+      $('error').hidden = false;
+    }
+  }
+
+  form.addEventListener('input', render);
+  render();
+</script>
+</body>
+</html>

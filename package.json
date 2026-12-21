@@ -1,0 +1,18 @@
+{
+  "name": "bonus-builder",
+  "version": "1.0.0",
+  "description": "Casino bonus wagering and expected value calculator",
+  "type": "module",
+  "main": "src/bonus.js",
+  "exports": "./src/bonus.js",
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "keywords": ["casino", "bonus", "wagering", "calculator", "expected-value", "rtp"],
+  "homepage": "https://stefgrec.github.io/bonus-builder/",
+  "repository": { "type": "git", "url": "git+https://github.com/stefgrec/bonus-builder.git" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
