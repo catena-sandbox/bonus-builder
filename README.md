@@ -10,8 +10,6 @@ wagering requirement, game contribution and free spins to see:
 
 Use it in the browser, or import the functions into your own project.
 
-**[Try it live →](https://catena-sandbox.github.io/bonus-builder/)**
-
 ## Why
 
 Bonus headlines like "100% up to $200 + 50 free spins" hide the part that matters: the wagering
@@ -27,7 +25,7 @@ Open `index.html` through any static server (ES modules won't load from `file://
 npx serve .
 ```
 
-Or enable GitHub Pages on this repository for a hosted copy.
+Or host the folder on any static host.
 
 ## Use as a library
 
