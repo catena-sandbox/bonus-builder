@@ -11,8 +11,8 @@
     "start": "npx serve ."
   },
   "keywords": ["casino", "bonus", "wagering", "calculator", "expected-value", "rtp"],
-  "homepage": "https://stefgrec.github.io/bonus-builder/",
-  "repository": { "type": "git", "url": "git+https://github.com/stefgrec/bonus-builder.git" },
+  "homepage": "https://catena-sandbox.github.io/bonus-builder/",
+  "repository": { "type": "git", "url": "git+https://github.com/catena-sandbox/bonus-builder.git" },
   "license": "MIT",
   "engines": { "node": ">=18" }
 }

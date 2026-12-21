@@ -10,7 +10,7 @@ wagering requirement, game contribution and free spins to see:
 
 Use it in the browser, or import the functions into your own project.
 
-**[Try it live →](https://stefgrec.github.io/bonus-builder/)**
+**[Try it live →](https://catena-sandbox.github.io/bonus-builder/)**
 
 ## Why
 
